@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Inglés en pareja · Versión nueva</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>body{margin:0;background:#F4F7FB;color:#0E1F3D;font:17px/1.5 system-ui,sans-serif}main{max-width:440px;margin:auto;padding:48px 22px}h1{font-size:28px;line-height:1.15;margin:16px 0 10px}img{border-radius:16px}.c{background:#fff;border:1px solid #D5DFEC;border-radius:16px;padding:16px;margin:18px 0}.c b{display:block;font-size:20px}a{display:block;text-align:center;background:#123F7A;color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:14px}[hidden]{display:none}@media(prefers-color-scheme:dark){body{background:#0B1526;color:#EAF1FB}.c{background:#14233C;border-color:#2A3D5E}a{background:#8CC8FF;color:#0B1526}}</style></head>
+<body><main><img src="icono-192.png" alt="" width="68" height="68"><h1 id="t" role="status">Quitando la versión vieja…</h1><p id="p">Espera unos segundos.</p><div class="c" id="c" hidden><span>Versión lista para abrir</span><b id="v"></b></div><a id="a" href="./" hidden>Abrir la versión nueva</a></main>
+<script>(async()=>{const $=i=>document.getElementById(i);try{
+const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
+// No toca el avance ni el código de conexión: solo la copia guardada de la app.
+for(const r of await navigator.serviceWorker?.getRegistrations()||[])if(r.scope==new URL('./',location).href)await r.unregister();
+for(const k of await window.caches?.keys()||[])if(k.startsWith('ingles-'))await caches.delete(k);
+let h='';for(const u of['./','index.html'])h=await(await fetch(u,{cache:'reload'})).text();if(!h.includes('"'+j.v+'"'))throw 0;
+const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),v=j.v;
+$('v').textContent=`${+v.slice(6,8)} de ${M[v.slice(4,6)-1]}, ${v.slice(8,10)}:${v.slice(10)}`;let con=null;try{con=JSON.parse(localStorage.getItem('ing-con'))}catch{}
+$('t').textContent='Listo, ya se quitó la vieja';$('p').textContent=con?'Este navegador ya está conectado con la hoja: no hace falta pegar el código.':'Al abrirla te va a pedir el código de conexión.';$('a').href='./?v='+v;$('c').hidden=$('a').hidden=false
+}catch{$('t').textContent='No se pudo terminar';$('p').textContent='Revisa tu internet y vuelve a cargar esta página.'}})()</script></body></html>
