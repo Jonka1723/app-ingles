@@ -1,5 +1,5 @@
 // Guarda la app en el teléfono para abrirla sin internet. El avance viaja aparte.
-const V='ingles-202612290609',S=['./','index.html','manifest.json','icono-192.png','icono-512.png','icono-180.png','fonts/manrope-latin-wght.woff2','fonts/bricolage-latin-wght.woff2'];
+const V='ingles-202612291746',S=['./','index.html','manifest.json','icono-192.png','icono-512.png','icono-180.png','fonts/manrope-latin-wght.woff2','fonts/bricolage-latin-wght.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.all(S.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ingles-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;

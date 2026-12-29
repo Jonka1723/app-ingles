@@ -86,6 +86,7 @@ input,textarea,select{width:100%;border:1.5px solid var(--borde);background:var(
 @keyframes entra{from{opacity:0;transform:translateY(10px)}}@keyframes sube{from{transform:translateY(16px)}}@keyframes salta{40%{transform:scale(1.03)}}@keyframes tiembla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes aro{from{stroke-dasharray:0 100}}@keyframes cae{to{transform:translate(var(--x),108vh) rotate(var(--g));opacity:.6}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 #app{padding-top:calc(14px + env(safe-area-inset-top))}.ses{margin-top:-14px}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--tinta);color:var(--fondo);padding:12px 18px;border-radius:12px;font-weight:700;z-index:9;width:max-content;max-width:90vw}body{overscroll-behavior-y:none}[hidden]{display:none!important}</style></head><body><main id="app"></main><div id="toast" role="status" hidden></div><script>
+window.VOZ={"1": {"mike1|hey i'm mike": "s1-7b9fb09287.mp3", "yo1|hey mike i'm new here": "s1-002c17142d.mp3", "mike1|nice to meet you": "s1-f3f1d9bf89.mp3", "yo1|you too": "s1-d3763238e7.mp3", "mike1|see you around": "s1-8679c4b54b.mp3", "yo1|see you": "s1-1d3587df55.mp3", "mike2|hey i'm mike": "s1-56a4e41014.mp3", "yo2|hey mike i'm new here": "s1-cf716c0324.mp3", "mike2|nice to meet you": "s1-5f267bdfb8.mp3", "yo2|you too": "s1-4982d1d3da.mp3", "mike2|see you around": "s1-90021a2174.mp3", "yo2|see you": "s1-5a38dee26e.mp3", "emma2|what's your number i'll text you": "s1-b2ba3041d3.mp3", "yo2|it's five five five zero one two three": "s1-5db4737012.mp3", "emma2|is that one two three": "s1-3f0e71b057.mp3", "yo2|yep that's right": "s1-e5f79e00ff.mp3", "emma2|cool i just texted you": "s1-20f037eb2b.mp3", "yo2|got it": "s1-637b43eb7f.mp3", "emma2|hey how's it going": "s1-58dd18528e.mp3", "yo2|pretty good you": "s1-c3bc1c0cd4.mp3", "emma2|i'm good just a little tired": "s1-3a8c1774c9.mp3", "yo2|same here": "s1-acc7819f4a.mp3", "emma2|it's monday": "s1-8287a9dc2b.mp3", "emma1|what's your number i'll text you": "s1-afdc70201e.mp3", "yo1|it's five five five zero one two three": "s1-d709b05756.mp3", "emma1|is that one two three": "s1-66c3e5b818.mp3", "yo1|yep that's right": "s1-bbc91b8889.mp3", "emma1|cool i just texted you": "s1-224c1a96e9.mp3", "yo1|got it": "s1-396c837219.mp3", "emma1|hey how's it going": "s1-e1ac50d667.mp3", "yo1|pretty good you": "s1-e6edc705de.mp3", "emma1|i'm good just a little tired": "s1-4c35be107e.mp3", "yo1|same here": "s1-532cc8380e.mp3", "emma1|it's monday": "s1-bdfbcd34a9.mp3", "josh1|so where are you from": "s1-feead0661c.mp3", "yo1|i'm from mexico city how about you": "s1-44e49e3d2a.mp3", "josh1|i'm from texas are you here for work": "s1-c526c35876.mp3", "yo1|no i'm not i'm here with a friend": "s1-1af67f5ff7.mp3", "josh1|oh cool": "s1-0306850d37.mp3", "josh2|so where are you from": "s1-639e52bd62.mp3", "yo2|i'm from mexico city how about you": "s1-2baaa8292f.mp3", "josh2|i'm from texas are you here for work": "s1-2b9104817c.mp3", "yo2|no i'm not i'm here with a friend": "s1-3ac96bf78a.mp3", "josh2|oh cool": "s1-219b948aff.mp3", "agent2|can i get your last name": "s1-fc7cc4f39f.mp3", "yo2|sorry say that again": "s1-a22d7daa1e.mp3", "agent2|sure your last name please": "s1-9ae4056795.mp3", "yo2|oh it's ruiz r u i z": "s1-864fc85c06.mp3", "agent2|got it thanks": "s1-d7937745e9.mp3", "yo2|no problem": "s1-1980eeeb4b.mp3", "agent1|can i get your last name": "s1-de262c2b51.mp3", "yo1|sorry say that again": "s1-5215f1da5f.mp3", "agent1|sure your last name please": "s1-7db5761a09.mp3", "yo1|oh it's ruiz r u i z": "s1-c14f4803f3.mp3", "agent1|got it thanks": "s1-825cd6f371.mp3", "yo1|no problem": "s1-1f50a8f38f.mp3"}};
 // Lo que la app necesita fuera de Claude: datos en la hoja de Google, voz del teléfono, conexión e instalación.
 window.NUBE=(()=>{
 const lg=k=>{try{return JSON.parse(localStorage.getItem('ing-'+k))}catch{return null}},ls=(k,v)=>{try{localStorage.setItem('ing-'+k,JSON.stringify(v))}catch{}};
@@ -107,13 +108,25 @@ const db={doc:p=>{const id=p.split('/')[1];return{get:async()=>({exists:id in D,
 const S=window.speechSynthesis,RARAS=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i;
 const voces=()=>{const v=(S?.getVoices()||[]).filter(x=>/^en[-_]US/i.test(x.lang)&&!RARAS.test(x.name));return v.sort((a,b)=>/enhanced|premium|natural/i.test(b.name)-/enhanced|premium|natural/i.test(a.name))};S?.getVoices();
 let turnoV=0;const NV=['buttery','airy','glassy','rounded'];
-const tts=S&&{stop(){turnoV++;S.cancel()},async speak(t,o={}){const yo=++turnoV;S.cancel();const L=Array.isArray(t)?t:[{text:t,voice:o.voice}],v=voces();for(const l of L){if(yo!=turnoV)return;await new Promise(r=>{const u=new SpeechSynthesisUtterance(l.text);u.lang='en-US';u.rate=o.rate<.8?.6:.95;if(v.length)u.voice=v[Math.max(0,NV.indexOf(l.voice))%v.length];const n=Math.max(0,NV.indexOf(l.voice));if(v.length<2&&n)u.pitch=[1,.8,1.2,.9][n];const c=setTimeout(r,3000+l.text.length*220);u.onend=u.onerror=()=>{clearTimeout(c);r()};S.speak(u);tts.u=u})}}};
+/* voces grabadas: window.VOZ = {semana:{'personaje|frase':'archivo'}}; si falta el archivo, habla el teléfono */
+const GV=window.VOZ||{},CV='voz-ingles',claveV=(w,t)=>w+'|'+t.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const busca=l=>{if(!l.who)return;const k=claveV(l.who,l.text);for(const s in GV)if(GV[s][k])return'voz/'+GV[s][k]};
+const trae=async f=>{let c;try{c=await caches.open(CV);const r=await c.match(f);if(r)return await r.blob()}catch{}const r=await fetch(f);if(!r.ok)throw Error('voz');try{await c?.put(f,r.clone())}catch{}return r.blob()};
+const AU=new Audio();let urlV='',cortaV=null;AU.preload='auto';AU.preservesPitch=AU.webkitPreservesPitch=true;
+const mudaV=()=>{const w=new Uint8Array(844),d=new DataView(w.buffer),t=(o,x)=>[...x].forEach((c,i)=>w[o+i]=c.charCodeAt());t(0,'RIFF');d.setUint32(4,836,true);t(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);t(36,'data');d.setUint32(40,800,true);w.fill(128,44);return new Blob([w],{type:'audio/wav'})};
+/* el iPhone solo deja sonar un reproductor que ya se usó en un toque */
+if(Object.keys(GV).length)addEventListener('click',()=>{if(cortaV||AU.src)return;AU.src=urlV=URL.createObjectURL(mudaV());AU.play().catch(()=>{})},{once:true,capture:true});
+const suena=(b,lento)=>new Promise((si,no)=>{const u=URL.createObjectURL(b),fin=(f,x)=>{clearTimeout(c);AU.onended=AU.onerror=null;cortaV=null;f(x)},c=setTimeout(()=>fin(no),25000);if(urlV)URL.revokeObjectURL(urlV);urlV=u;cortaV=()=>{AU.pause();fin(si)};AU.src=u;AU.defaultPlaybackRate=AU.playbackRate=lento?.8:1;AU.onended=()=>fin(si);AU.onerror=()=>fin(no);AU.play().catch(()=>{if(cortaV&&urlV==u)fin(no)})});
+const habla=(l,lento,v)=>new Promise(r=>{const u=new SpeechSynthesisUtterance(l.text);u.lang='en-US';u.rate=lento?.6:.95;if(v.length)u.voice=v[Math.max(0,NV.indexOf(l.voice))%v.length];const n=Math.max(0,NV.indexOf(l.voice));if(v.length<2&&n)u.pitch=[1,.8,1.2,.9][n];const c=setTimeout(r,3000+l.text.length*220);u.onend=u.onerror=()=>{clearTimeout(c);r()};S.speak(u);tts.u=u});
+const tts=S&&{stop(){turnoV++;cortaV?.();S.cancel()},async speak(t,o={}){tts.stop();const yo=turnoV,L=Array.isArray(t)?t:[{text:t,voice:o.voice}],v=voces(),lento=o.rate<.8;for(const l of L){const f=busca(l);if(f)try{const b=await trae(f);if(yo!=turnoV)return;await suena(b,lento);if(yo!=turnoV)return;continue}catch{}if(yo!=turnoV)return;await habla(l,lento,v);if(yo!=turnoV)return}}};
+/* deja en el teléfono solo las voces de la semana en curso */
+const semanaV=async n=>{try{const F=Object.values(GV[n]||{}).map(f=>'voz/'+f),c=await caches.open(CV);for(const r of await c.keys())if(!F.some(f=>r.url.endsWith('/'+f)))await c.delete(r);for(const f of F)if(!await c.match(f))await trae(f)}catch{}};
 /* corrección automática: solo si la hoja tiene una llave */
 const sample=async p=>({text:(await pide1({accion:'ia',prompt:p},90000)).texto});sample.json=async p=>{const t=(await sample(p)).text;return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))};
 window.claude={use:async n=>n=='db'?(con?db:null):n=='tts'?tts||null:n=='sample'?(con?iaLista.then(()=>sample):null):null};
 const campo=`<form data-f="con"><label for="cn">Código de conexión</label><textarea id="cn" name="c" style="min-height:90px" required autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="mut" id="ce" role="alert"></p><button class="btn" style="margin-top:12px">Conectar</button></form>`;
 const pasos=ios?'<p>En Safari, toca Compartir y luego «Agregar a inicio». Después ábrela desde su ícono y conéctala ahí.</p>':'<p>En Chrome, abre el menú de tres puntos y toca «Instalar app» o «Agregar a pantalla principal».</p>';
-return{nombres:con?.n||{J:'Persona 1',K:'Persona 2'},falta:()=>!con&&!lg('sola'),
+return{semanaV,nombres:con?.n||{J:'Persona 1',K:'Persona 2'},falta:()=>!con&&!lg('sola'),
  inicio(){return`<div style="padding-top:8vh"><img src="icono-192.png" alt="" width="76" height="76" style="border-radius:18px;margin-bottom:18px"><h1 style="font-size:34px;margin-bottom:10px">Inglés en pareja</h1>${fija?'':`<div class="nota"><b>Primero instálala</b>${pasos}${instalar?'<button class="btn" style="margin-top:12px" data-a="instala">Instalar</button>':''}</div>`}<p class="mut">Pega el código que da la hoja de Google. Se hace una sola vez en cada teléfono.</p>${campo}<button class="txt" style="margin-top:10px" data-a="sola">Probarla sin conectar</button></div>`},
  ajustes(){return`<h2 class="sec-t">Este teléfono</h2>${fija?'':`<div class="nota"><b>Instalar la app</b>${pasos}${instalar?'<button class="btn" style="margin-top:12px" data-a="instala">Instalar</button>':''}</div>`}<div class="lista"><div><span><b>${con?'Conectado con la hoja de Google':'Sin conectar'}</b><small>${con?'El avance de los dos se actualiza solo.':'El avance se guarda solo en este teléfono.'}</small></span></div><a href="recordatorio.ics" style="color:inherit;text-decoration:none"><span><b>Recordatorio de las 19:00</b><small>Lo agrega a tu calendario, de lunes a viernes</small></span></a></div><details><summary>${con?'Cambiar el código de conexión':'Conectar este teléfono'}</summary>${campo}</details>`},
  une(x){X=x;Object.assign(x.A,{
@@ -131,7 +144,7 @@ const VOA='https://learningenglish.voanews.com/a/';
 const CURSO={inicio:'2027-01-04',semanas:[
 {n:1,t:'Romper el hielo',lec:[
 {t:'Hey, I’m {name}.',p:'Saludar y decir quién eres',sit:'Primer día en un grupo nuevo. Alguien se acerca a saludarte.',
- d:[['Mike','Hey! I’m Mike.','¡Hola! Soy Mike.'],['{name}','Hey, Mike. I’m {name}.','Hola, Mike. Soy {name}.'],['Mike','Nice to meet you!','¡Mucho gusto!'],['{name}','You too!','¡Igualmente!'],['Mike','See you around!','¡Nos vemos por ahí!'],['{name}','See you!','¡Nos vemos!']],
+ d:[['Mike','Hey! I’m Mike.','¡Hola! Soy Mike.'],['{name}','Hey, Mike. I’m new here.','Hola, Mike. Acabo de llegar.'],['Mike','Nice to meet you!','¡Mucho gusto!'],['{name}','You too!','¡Igualmente!'],['Mike','See you around!','¡Nos vemos por ahí!'],['{name}','See you!','¡Nos vemos!']],
  no:['Hello. My name is {name}.','Hey, I’m {name}.','La primera es correcta y sirve en una entrevista o al teléfono. En persona casi todos dicen «I’m».'],
  red:[['I’m','«aim»','una sola sílaba'],['Nice to meet you','«nais-ta-míi-chu»','la «t» y la «y» se juntan en «ch»'],['See you','«si-ya»','«you» se hace «ya»']],
  tip:'«I’m» es «soy» o «estoy». En inglés siempre se dice quién: nunca «am Ana», siempre «I’m Ana».',
@@ -142,7 +155,7 @@ const CURSO={inicio:'2027-01-04',semanas:[
  g:[['Hey, ___ Ana.','I’m',['I','am'],'Hace falta quién y el verbo: «I’m».'],['Nice to ___ you!','meet',['see','know'],'La primera vez es «Nice to meet you». «Nice to see you» es para gente que ya conoces.'],['See you ___!','tomorrow',['early','hey'],'«See you tomorrow»: nos vemos mañana.'],['You ___ early!','’re',['’m','is'],'Con «you» va «are», que se pega: «You’re».']],
  w:'Estás en un grupo nuevo. Escribe lo que dirías: saluda, di quién eres, di que eres nuevo y despídete.',wx:'Hey, I’m Ana. I’m new here. Nice to meet you! See you around.'},
 {t:'How’s it going?',p:'Contestar «¿cómo te va?» sin sonar a libro',sit:'Te cruzas con una compañera en el pasillo. En Estados Unidos es un saludo rápido, no una pregunta sobre tu vida.',
- d:[['Emma','Hey {name}, how’s it going?','Hola, {name}, ¿cómo te va?'],['{name}','Pretty good! You?','Bastante bien. ¿Y tú?'],['Emma','I’m good, just a little tired.','Bien, nada más un poco cansada.'],['{name}','Same here.','Yo igual.'],['Emma','It’s Monday!','¡Es lunes!']],
+ d:[['Emma','Hey, how’s it going?','Hola, ¿cómo te va?'],['{name}','Pretty good! You?','Bastante bien. ¿Y tú?'],['Emma','I’m good, just a little tired.','Bien, nada más un poco cansada.'],['{name}','Same here.','Yo igual.'],['Emma','It’s Monday!','¡Es lunes!']],
  no:['I am fine, thank you. And you?','Pretty good! You?','La de libro se entiende, pero suena muy formal. «I’m good» y «Pretty good» son lo normal.'],
  red:[['How’s it going?','«jau-zit-góin»','todo pegado, sin la «g» final'],['How are you doing?','«jau-ya-dúin»','«are you» casi desaparece'],['What’s up?','«wats-áp»','a veces solo «sup»']],
  tip:'El verbo «to be» cambia con la persona, y al hablar se pega: I’m, you’re, he’s, she’s, it’s, we’re, they’re.',
@@ -421,7 +434,7 @@ function registra(k,m,pt=0){if(m<1&&!pt)return;put(P,'log',{x:{[uid()]:{d:hoy(),
 /* ---------- voz ---------- */
 // Un solo dueño del audio a la vez: hablar, escuchar y grabar se apagan entre sí y siempre se sueltan.
 let hablando=0;
-async function di(t,lento,voz){cortaMic();cortaGra();hablando=Date.now();const o={language:'en',rate:lento?.7:.95};if(voz)o.voice=voz;try{if(tts)return await tts.speak(t,o)}catch(e){if(e?.code!='not_granted'&&e?.code!='rate_limited')return}
+async function di(t,lento,voz){cortaMic();cortaGra();hablando=Date.now();const o={language:'en',rate:lento?.7:.95};if(voz)o.voice=voz;if(!window.NUBE&&Array.isArray(t))t=t.map(({who,...x})=>x);try{if(tts)return await tts.speak(t,o)}catch(e){if(e?.code!='not_granted'&&e?.code!='rate_limited')return}
  try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(Array.isArray(t)?t.map(x=>x.text).join(' '):t);u.lang='en-US';u.rate=lento?.6:.9;speechSynthesis.speak(u)}}catch{}}
 const calla=()=>{try{tts?.stop()}catch{}try{window.speechSynthesis?.cancel()}catch{}};
 const hayVoz=()=>!!(tts||window.speechSynthesis);
@@ -634,6 +647,7 @@ const PARES=[
  ['«y» y «j»','En «y» la lengua no toca el paladar. En «j» sí, con un golpe.',[['yet','todavía','jet','avión'],['yellow','amarillo','jello','gelatina'],['yolk','yema','joke','chiste'],['year','año','jeer','abuchear']]],
  ['Trece o treinta','En «thirteen» la fuerza va al final. En «thirty» va al principio.',[['thirteen','13','thirty','30'],['fourteen','14','forty','40'],['fifteen','15','fifty','50'],['sixteen','16','sixty','60'],['eighteen','18','eighty','80']]],
  ['Can y can’t','«can» casi no se oye: «ken». «can’t» se oye completo y se corta en seco.',[['I can do it.','puedo hacerlo','I can’t do it.','no puedo hacerlo'],['She can come.','puede venir','She can’t come.','no puede venir'],['We can wait.','podemos esperar','We can’t wait.','no podemos esperar'],['I can hear you.','te oigo','I can’t hear you.','no te oigo']]]];
+const quien=n=>(n=='{name}'?'yo':n.toLowerCase())+(P=='J'?1:2);
 const VOCES=['buttery','airy','glassy','rounded'];
 function armaOido(){const n=logs(P).filter(x=>x.k=='Oído fino').length,g=[0,1,2].map(i=>PARES[(n*3+i)%PARES.length]);let j=0;
  const q=g.flatMap(([t,pi,ps])=>{const s=mez(ps);return[0,1,2,3].map(i=>{const p=s[i%s.length],k=Math.random()<.5?0:2;return{t:'elige',h:'¿Cuál escuchas?',q:'',o:[p[0],p[2]],r:p[k],aud:p[k],voz:VOCES[j++%4],par:p,why:pi,sec:t}})});
@@ -688,7 +702,7 @@ Object.assign(A,{
  nivel(){V='pro';pinta();const d=$('#dn');d.open=true;d.scrollIntoView({block:'center'})},
  quita(b){put(P,'log',{x:{[b.dataset.id]:{m:0,p:0,del:1}}});dice('Minutos quitados.');pinta()},
  ocu(){R.est.oc=!R.est.oc;guarda();pinta()},
- dial(b){const l=LEC.find(x=>x.k==R.q[R.i].k),q=[...new Set(l.d.map(x=>x[0]))];di(l.d.map(x=>({text:sus(x[1]),voice:VOCES[q.indexOf(x[0])*2%4]})),b.dataset.l)},
+ dial(b){const l=LEC.find(x=>x.k==R.q[R.i].k),q=[...new Set(l.d.map(x=>x[0]))];di(l.d.map(x=>({text:sus(x[1]),who:quien(x[0]),voice:VOCES[q.indexOf(x[0])*2%4]})),b.dataset.l)},
  decg(){if(!DEC?.r||DEC.g)return;const id='d'+uid();put(P,'mazo',{m:{[id]:{en:DEC.r.en,es:DEC.t,ex:'',o:'c',d:hoy()}}});put(P,'cards',{c:{[id]:{n:0,d:mas(hoy(),1)}}});DEC.g=1;pinta()},
  paqg(){if(!PAQ?.r||PAQ.g)return;const m={},c={};PAQ.r.forEach((x,i)=>{const id='p'+uid()+i;m[id]={...x,d:hoy()};c[id]={n:0,d:mas(hoy(),i/5|0)}});put(P,'mazo',{m});put(P,'cards',{c});PAQ.g=1;pinta()},
  graba,comp:compVoz});
@@ -902,8 +916,8 @@ addEventListener('pageshow',e=>{if(e.persisted)revive()});document.addEventListe
 Object.assign(A,{
  ronda(){R.nuc1=1;ronda();sigue()},acaba(){fin()},salta(){R.i++;R.est={};if(R.i>=R.q.length)return fin();guarda();pinta()},
  cuento(b){di(MAS[R.q[R.i].k].his.o.map((o,i)=>({text:o[0].replace(/[“”]/g,''),voice:VOCES[i%2]})),b.dataset.l)},
- pver(){R.est.ver=1;const l=LEC.find(x=>x.k==R.q[R.i].k),x=l.d[R.est.j||0];cortaMic();guarda();pinta();di(sus(x[1]))},
- psig(){const e=R.q[R.i],l=LEC.find(x=>x.k==e.k),s=R.est;s.j=(s.j||0)+1;s.ver=0;s.dicho='';guarda();pinta();const x=l.d[s.j];if(x&&(x[0]=='{name}')!=!!e.yo)di(sus(x[1]),0,VOCES[2])},
+ pver(){R.est.ver=1;const l=LEC.find(x=>x.k==R.q[R.i].k),x=l.d[R.est.j||0];cortaMic();guarda();pinta();di([{text:sus(x[1]),who:quien(x[0]),voice:VOCES[0]}])},
+ psig(){const e=R.q[R.i],l=LEC.find(x=>x.k==e.k),s=R.est;s.j=(s.j||0)+1;s.ver=0;s.dicho='';guarda();pinta();const x=l.d[s.j];if(x&&(x[0]=='{name}')!=!!e.yo)di([{text:sus(x[1]),who:quien(x[0]),voice:VOCES[2]}])},
  hpapel(){const e=R.q[R.i],s=R.est,x=LEC.find(x=>x.k==e.k).d[s.j||0];mic((t,f)=>{if(R?.q?.[R.i]!=e||R.est!=s||!t.trim())return;const c=compara(sus(x[1]),t);s.dicho=`<p class="mut">Escuché: <span lang="en">${esc(t.trim())}</span>${f?c.p>=.75?'. ¡Muy bien!':'. Compárala con la frase.':''}</p>`;const d=$('#dicho');if(d)d.innerHTML=s.dicho})},
  fichas(){const e=R.q[R.i];e.t='orden';e.h='Ordena las palabras';e.w=mez(limpia(e.r).split(' '));R.est={};guarda();pinta()},
  cal(){const l=listas();CAL=l.map(t=>t.id);l.forEach(marca);V='cal';pinta();scrollTo(0,0)},
@@ -913,4 +927,5 @@ Object.assign(A,{
 // Si la app se cerró a media lección hace menos de 30 minutos, vuelve al mismo paso.
 {const g=LS.g('run');if(g&&g.q&&g.p==P&&Date.now()-(g.ts||0)<18e5&&!NUBE?.falta())R=g}
 pinta();conectar();
+if(NUBE)setTimeout(()=>NUBE.semanaV?.(sig()?.s||1),4000);
 }</script></body></html>
