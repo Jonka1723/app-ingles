@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Inglés en pareja · Versión nueva</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <style>body{margin:0;background:#F4F7FB;color:#0E1F3D;font:17px/1.5 system-ui,sans-serif}main{max-width:440px;margin:auto;padding:48px 22px}h1{font-size:28px;line-height:1.15;margin:16px 0 10px}img{border-radius:16px}.c{background:#fff;border:1px solid #D5DFEC;border-radius:16px;padding:16px;margin:18px 0}.c b{display:block;font-size:20px}a{display:block;text-align:center;background:#123F7A;color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:14px}[hidden]{display:none}@media(prefers-color-scheme:dark){body{background:#0B1526;color:#EAF1FB}.c{background:#14233C;border-color:#2A3D5E}a{background:#8CC8FF;color:#0B1526}}</style></head>
-<body><main><img src="icono-192.png" alt="" width="68" height="68"><h1 id="t" role="status">Quitando la versión vieja…</h1><p id="p">Espera unos segundos.</p><div class="c" id="c" hidden><span>Versión lista para abrir</span><b id="v"></b></div><a id="a" href="./" hidden>Abrir la versión nueva</a></main>
-<script>(async()=>{const $=i=>document.getElementById(i);try{
-const j=await(await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
-// No toca el avance ni el código de conexión: solo la copia guardada de la app.
-for(const r of await navigator.serviceWorker?.getRegistrations()||[])if(r.scope==new URL('./',location).href)await r.unregister();
-for(const k of await window.caches?.keys()||[])if(k.startsWith('ingles-'))await caches.delete(k);
-let h='';for(const u of['./','index.html'])h=await(await fetch(u,{cache:'reload'})).text();if(!h.includes('"'+j.v+'"'))throw 0;
-const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),v=j.v;
+<body><main><img src="icono-192.png" onerror="this.remove()" alt="" width="68" height="68"><h1 id="t" role="status">Quitando la versión vieja…</h1><p id="p">Espera unos segundos.</p><div class="c" id="c" hidden><span>Versión lista para abrir</span><b id="v"></b></div><a id="a" href="./" hidden>Abrir la versión nueva</a></main>
+<script>(async()=>{const $=i=>document.getElementById(i),B=location.origin+location.pathname.replace(/^\/+/,'/').replace(/%2D/gi,'-').replace(/[^/]*$/,''),t0=Date.now();let paso='buscar la versión publicada';
+const rel=setInterval(()=>{$('p').textContent=`Voy en: ${paso}. Llevo ${Math.round((Date.now()-t0)/1000)} segundos. No cierres esta página.`},1000);
+const baja=async u=>{const r=await fetch(B+u,{cache:'reload'});if(!r.ok)throw Error('respuesta '+r.status);return r.text()};
+try{const v=JSON.parse(await baja('version.json?t='+t0)).v;paso='bajar la app nueva';const h=await baja('index.html?n='+t0);if(!h.includes('"'+v+'"'))throw Error('la app publicada no coincide');
+// No toca el avance ni el código de conexión: solo cambia la copia guardada de la app por la nueva.
+paso='quitar la copia vieja';let n=0;for(const r of await navigator.serviceWorker?.getRegistrations()||[])if(r.scope==B&&await r.unregister())n++;
+for(const k of await window.caches?.keys()||[])if(k.startsWith('ingles-')){const c=await caches.open(k);for(const u of['','index.html'])await c.put(B+u,new Response(h,{headers:{'content-type':'text/html; charset=utf-8'}}));n++}
+clearInterval(rel);const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
 $('v').textContent=`${+v.slice(6,8)} de ${M[v.slice(4,6)-1]}, ${v.slice(8,10)}:${v.slice(10)}`;let con=null;try{con=JSON.parse(localStorage.getItem('ing-con'))}catch{}
-$('t').textContent='Listo, ya se quitó la vieja';$('p').textContent=con?'Este navegador ya está conectado con la hoja: no hace falta pegar el código.':'Al abrirla te va a pedir el código de conexión.';$('a').href='./?v='+v;$('c').hidden=$('a').hidden=false
-}catch{$('t').textContent='No se pudo terminar';$('p').textContent='Revisa tu internet y vuelve a cargar esta página.'}})()</script></body></html>
+$('t').textContent=n?'Listo, ya se quitó la vieja':'Listo, aquí no había copia vieja';$('p').textContent=(con?'Este navegador ya está conectado con la hoja: no hace falta pegar el código.':'Al abrirla te va a pedir el código de conexión.')+` Tardó ${Math.max(1,Math.round((Date.now()-t0)/1000))} s.`;$('a').href=B+'?v='+v;$('c').hidden=$('a').hidden=false
+}catch(e){clearInterval(rel);$('t').textContent='No se pudo terminar';$('p').textContent=`Falló al ${paso} (${e.message}). Mándale una captura de esta pantalla a Claude.`}})()</script></body></html>
